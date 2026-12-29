@@ -119,7 +119,7 @@ object PptxParser {
         }.ifEmpty {
             // Respaldo si sldIdLst estuviera vacío
             entries.keys
-                .filter { it.matches(Regex("ppt/slides/slide\d+\.xml")) }
+                .filter { it.matches(Regex("ppt/slides/slide\\d+\\.xml")) }
                 .sortedBy { it.substringAfter("slide").substringBefore(".xml").toIntOrNull() ?: 0 }
         }
 
@@ -296,7 +296,7 @@ object PptxParser {
     }
 
     private fun parseTheme(entries: Map<String, ByteArray>): PptxTheme {
-        val themeKey = entries.keys.firstOrNull { it.matches(Regex("ppt/theme/theme\d+\.xml")) }
+        val themeKey = entries.keys.firstOrNull { it.matches(Regex("ppt/theme/theme\\d+\\.xml")) }
         val scheme = PptxColorResolver.defaultColorScheme.toMutableMap()
         var majorFont = "sans-serif"
         var minorFont = "sans-serif"
@@ -908,8 +908,7 @@ object PptxParser {
                         }
                     }
                     "br" -> {
-                        runs.add(TextRun(text = "
-", fontSizePt = pDefaultSize, color = pDefaultColor))
+                        runs.add(TextRun(text = "\n", fontSizePt = pDefaultSize, color = pDefaultColor))
                     }
                 }
             }

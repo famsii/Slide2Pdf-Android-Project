@@ -97,7 +97,7 @@ object PptxColorResolver {
             val mappedName = theme.colorMap[rawName] ?: rawName
             val base = theme.colorScheme[mappedName]
                 ?: defaultColorScheme[mappedName]
-                ?: if (rawName == "phClr") theme.colorScheme["accent1"] else null
+                ?: (if (rawName == "phClr") theme.colorScheme["accent1"] else null)
                 ?: return null
             return applyTransforms(base, scheme)
         }
